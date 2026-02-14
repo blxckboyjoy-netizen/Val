@@ -1,10 +1,71 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Thank You</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You Message</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            overflow: hidden;
+        }
+        .message {
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            color: #c71585;
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .heart {
+            position: absolute;
+            color: red;
+            animation: fall 5s infinite;
+            font-size: 2em;
+        }
+        @keyframes fall {
+            0% { top: -10%; left: random(0%, 100%); }
+            100% { top: 100%; }
+        }
+        .confetti {
+            position: absolute;
+            background-color: gold;
+            width: 10px;
+            height: 10px;
+            animation: fly 3s infinite;
+        }
+        @keyframes fly {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
 </head>
 <body>
-    <h1>Thank You!</h1>
-    <p>"Thank you for being my world and all"</p>
-    <p>"I will love you always"</p>
+    <div class="message">
+        <h1>Thank you for being my world and all</h1>
+        <h2>I will love you always</h2>
+    </div>
+    <div class="heart">❤️</div>
+    <script>
+        setInterval(function() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 500);
+        setInterval(function() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }, 200);
+    </script>
 </body>
 </html>
